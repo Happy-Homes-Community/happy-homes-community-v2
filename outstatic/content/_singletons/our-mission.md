@@ -8,9 +8,10 @@ author:
 slug: "our-mission"
 ---
 
-**To promote social inclusion for the public benefit amongst primarily South Asian families, with a focus on women in the UK who are socially excluded on the grounds of their social and economic position, by providing:**
+Happy Homes Community is a grassroots charity supporting Women and Families to overcome barriers, improve wellbeing and feel included, valued and connected.
 
-- **Educational workshops and training on a variety of topics**
-- **Practical support services and other related activities to assist with adapting within a new community**
-- **A safe and welcoming environment to share experiences and build confidence**
-- **Advocacy and raising awareness to highlight the needs of socially excluded families**
+Our mission is to promote social inclusion, confidence and independence: bringing people together, reducing isolation and building healthier, stronger and more inclusive communities.
+
+Creating safe, welcoming, and culturally sensitive spaces for people of all ages, we help individuals build confidence, form lasting friendships, and access new opportunities.
+
+**By the community, with the community, and for the community.**

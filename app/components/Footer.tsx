@@ -15,6 +15,7 @@ const footerData = {
         { label: "About Us", href: "/about" },
         { label: "Blog", href: "/blog" },
         { label: "Contact", href: "/contact" },
+        { label: "Privacy Policy", href: "/privacy" },
     ],
     contact: {
         email: "fozia@happyhomescommunity.org.uk",

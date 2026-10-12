@@ -6,15 +6,14 @@ import {getDocumentBySlug} from "outstatic/server";
  * @param collection - The collection name (e.g., 'pages', 'posts', 'testimonials')
  * @param slug - The slug of the document
  * @param fields - Array of fields to retrieve (optional - if not provided, fetches all)
- * @returns The document with requested fields
+ * @returns The published document with requested fields, or null if it is missing or still a draft
  *
  * @example
  * // Fetch with specific fields
  * const page = await getPageData<LandingPageData>('pages', 'landing', [
  *   'title',
  *   'welcomeMessage',
- *   'content',
- *   'heroImage'
+ *   'content'
  * ]);
  *
  * @example
@@ -25,7 +24,7 @@ export async function getPageData<T extends PageData>(
     collection: string,
     slug: string,
     fields?: string[]
-): Promise<T> {
+): Promise<T | null> {
     // Default fields - always include these
     const defaultFields = [
         'title',
@@ -42,6 +41,11 @@ export async function getPageData<T extends PageData>(
         : defaultFields;
 
     const document = await getDocumentBySlug(collection, slug, fieldsToFetch);
+
+    // Never expose unpublished content on the live site
+    if (!document || document.status !== 'published') {
+        return null;
+    }
 
     return document as unknown as T;
 }

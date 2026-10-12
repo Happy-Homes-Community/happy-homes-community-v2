@@ -1,48 +1,35 @@
-import ReactMarkdown from "react-markdown";
-import { getPageData } from "@/app/lib/contentParser";
-import { LandingPageData } from "@/app/types/content";
-import Navbar from "./components/Navbar";
 import HeroCarousel from "@/app/components/HeroCarousel";
+import { getCarouselImages } from "@/app/lib/carouselImages";
 import { eventsData, missionData, offersData, partnersData } from "@/app/data";
 import OfferCard from "@/app/components/OfferCard";
 import UpcomingEventCard from "@/app/components/UpcomingEventCard";
 import PartnerLogos from "@/app/components/PartnerLogos";
 
 export default async function Home() {
-    const page = await getPageData<LandingPageData>("pages", "landing", [
-        "title",
-        "content",
-        "welcomeMessage",
-        "heroImage",
-        "cta",
-        "author"
-    ]);
+    // Slides come from the files in public/carousel/ (no hard-coded list)
+    const carouselImages = await getCarouselImages();
 
     return (
         <div>
             <main className="min-h-screen bg-base-100 font-sans pb-16">
                 {/* Hero Section */}
-                <section className="relative w-full max-w-7xl mx-auto px-4 pt-8">
-                    <HeroCarousel />
+                <section className="relative w-full max-w-7xl mx-auto px-4 pt-6 pb-6">
+                    <HeroCarousel images={carouselImages} />
                 </section>
 
                 {/* Mission Section */}
                 <section className="max-w-4xl mx-auto px-4 py-20">
                     <div className="bg-white bg-opacity-50 rounded-3xl p-8 md:p-12 shadow-sm text-center">
                         <h2 className="text-3xl font-bold mb-6 text-primary">{missionData.title}</h2>
-                        <p className="mb-6 font-medium text-gray-800">
-                            {missionData.description}
-                        </p>
-
-                        {/* Updated Clean Bullet Points */}
-                        <ul className="text-left space-y-4 max-w-2xl mx-auto font-medium text-gray-800">
-                            {missionData.points.map((point, index) => (
-                                <li key={index} className="flex items-start gap-3">
-                                    <span className="w-2 h-2 mt-2 rounded-full bg-secondary flex-shrink-0"></span>
-                                    <span className="leading-relaxed">{point}</span>
-                                </li>
+                        <div className="max-w-3xl mx-auto space-y-4 text-lg leading-relaxed text-gray-700 mb-10">
+                            {missionData.paragraphs.map((paragraph, index) => (
+                                <p key={index}>{paragraph}</p>
                             ))}
-                        </ul>
+                        </div>
+
+                        <p className="text-xl md:text-2xl font-bold text-primary">
+                            {missionData.tagline}
+                        </p>
                     </div>
                 </section>
 
