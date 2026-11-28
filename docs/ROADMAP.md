@@ -37,7 +37,7 @@ Each item is a self-contained piece of work that suits one PR. Suggested models 
 
 ### Home page (`app/page.tsx`, `app/data.ts`, `HeroCarousel.tsx`)
 - [ ] **Hero text**: render `welcomeMessage` / tagline from `pages/landing` instead of the hard-coded text in `HeroCarousel.tsx`
-- [ ] **Hero images**: make carousel images editable (image list field on `landing`, or a `hero-slides` collection)
+- [ ] **Hero images**: the carousel now reads every image in `public/carousel/` automatically (see its README), so no code edit is needed. Still to do: make them editable in the CMS (image list field on `landing`, or a `hero-slides` collection)
 - [ ] **Mission**: render the `our-mission` singleton (`getSingletonBySlug`) instead of `missionData`; publish it in the CMS. The Markdown body already contains the intro + bullet points
 - [ ] **What we offer**: `offers` collection (title, description, image)
 - [ ] **Upcoming events**: use the `events` collection (see Events below), showing the next 3 by date
@@ -71,15 +71,15 @@ Each item is a self-contained piece of work that suits one PR. Suggested models 
 ## 🧹 Known issues / tech debt
 
 - [x] ~~`npm run lint` fails~~: fixed the unescaped apostrophes in `app/not-found.tsx`. Lint now passes with warnings only (unused vars, `<img>` usage)
-- [ ] `app/page.tsx` has unused imports (`ReactMarkdown`, `Navbar`) and an unused `page` variable
-- [ ] `app/page.tsx` requests `heroImage` and `cta` fields that don't exist in the `pages` schema
-- [ ] `react-markdown` is imported but only installed transitively via Outstatic. Add it to `package.json`
-- [ ] `gray-matter` is in `package.json` but unused (Outstatic handles parsing). Remove it, or use it deliberately
-- [ ] The blog article page uses `prose` classes, but `@tailwindcss/typography` isn't installed
-- [ ] Content in `pages/landing` contains test text (`"…test change"`)
-- [ ] `HeroCarousel` useEffect dependency warning; carousel buttons need `aria-label`s
+- [x] `app/page.tsx` unused imports and `page` variable removed (the `pages/landing` fetch returns when the hero text is wired up)
+- [x] `app/page.tsx` requests `heroImage` and `cta` fields that don't exist in the `pages` schema
+- [x] `react-markdown` is imported but only installed transitively via Outstatic. Add it to `package.json`
+- [x] `gray-matter` is in `package.json` but unused (Outstatic handles parsing). Remove it, or use it deliberately
+- [x] The blog article page uses `prose` classes, but `@tailwindcss/typography` isn't installed
+- [x] Content in `pages/landing` contains test text (`"…test change"`)
+- [x] `HeroCarousel` useEffect dependency warning; carousel buttons need `aria-label`s
 - [ ] Replace `<img>` with `next/image` (ESLint warnings across components)
-- [ ] `getDocumentBySlug` doesn't filter drafts, so add a `status === "published"` check in `getPageData` (or a separate helper)
+- [x] `getDocumentBySlug` doesn't filter drafts, so add a `status === "published"` check in `getPageData` (or a separate helper)
 - [ ] `.idea/` (JetBrains config) is committed. Consider git-ignoring it
 - [ ] Confirm the production hosting and deployment setup and document it in [`ARCHITECTURE.md`](ARCHITECTURE.md#deployment)
 
@@ -87,6 +87,7 @@ Each item is a self-contained piece of work that suits one PR. Suggested models 
 
 - [ ] CI (GitHub Actions) running `npm run lint` and `npm run build` on PRs
 - [ ] Basic tests (e.g. Playwright smoke test for each route)
+- [ ] **Privacy policy**: draft page exists at `/privacy` and is linked from the footer, but still shows a DRAFT banner and is `noindex`. Trustees to confirm the `[CONFIRM]` items, then remove the banner and the `robots` noindex in `app/privacy/page.tsx`
 - [ ] Contact form (currently `mailto:` links only)
 - [ ] Per-page SEO metadata (`generateMetadata`) driven from the CMS
 - [ ] Accessibility audit (contrast of orange text on cream, keyboard navigation of the carousel)

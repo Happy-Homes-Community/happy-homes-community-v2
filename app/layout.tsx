@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.happyhomescommunity.org.uk"),
   title: "Happy Homes Community",
     description: "Empowering families with care, support, and community connection",
     openGraph: {

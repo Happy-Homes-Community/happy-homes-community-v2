@@ -4,32 +4,31 @@ import {Partner} from "@/app/components/PartnerLogos";
 
 export const missionData = {
     title: "Our Mission",
-    description: "To promote social inclusion for the public benefit amongst primarily South Asian families, with a focus on women in the UK who are socially excluded on the grounds of their social and economic position, by providing:",
-    points: [
-        "Educational workshops and training on a variety of topics",
-        "Practical support services and other related activities to assist with adapting within a new community",
-        "A safe and welcoming environment to share experiences and build confidence",
-        "Advocacy and raising awareness to highlight the needs of socially excluded families"
-    ]
+    paragraphs: [
+        "Happy Homes Community is a grassroots charity supporting women, girls and South Asian families to overcome barriers, improve wellbeing and feel included, valued and connected.",
+        "Our mission is to promote social inclusion, confidence and independence: bringing people together, reducing isolation and building healthier, stronger and more inclusive communities.",
+        "Creating safe, welcoming, and culturally sensitive spaces for people of all ages, we help individuals build confidence, form lasting friendships, and access new opportunities.",
+    ],
+    tagline: "By the community, with the community, and for the community.",
 };
 
 export const offersData: Offer[] = [
     {
         id: 'offer-1',
-        title: 'Educational Workshops',
-        description: 'Empowering parents and children through practical skill-building and emotional support sessions.',
+        title: 'Workshops & Training',
+        description: 'Skills workshops, training and climate change awareness sessions, where we learn from one another.',
         imageUrl: '/images/meeting.jpg',
     },
     {
         id: 'offer-2',
-        title: 'Support Groups',
-        description: 'Safe, welcoming spaces for families to connect, share, and grow together.',
+        title: 'Wellbeing & Connection',
+        description: 'Health and wellbeing sessions, sports and physical activities, group walks, social trips and community engagement.',
         imageUrl: '/images/community.jpg',
     },
     {
         id: 'offer-3',
-        title: 'Community Advocacy',
-        description: 'We champion better resources and policies for families in need, amplifying their voices in the community.',
+        title: 'Advice & Advocacy',
+        description: 'Tailored advice to help newcomers settle in, and a voice for socially excluded families in the wider community.',
         imageUrl: '/images/fozia-award.jpg',
     }
 ];
