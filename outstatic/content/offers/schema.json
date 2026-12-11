@@ -1,0 +1,8 @@
+{
+  "title": "offers",
+  "type": "object",
+  "properties": {
+    "description": { "description": "Offer description", "fieldType": "Text", "dataType": "string", "title": "description" },
+    "image": { "description": "Offer image", "fieldType": "Image", "dataType": "image", "title": "image" }
+  }
+}

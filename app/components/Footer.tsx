@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
+import { getSiteSettings } from '@/app/lib/homeContent';
 
 // --- Footer Data Definition ---
 const footerData = {
@@ -29,8 +30,17 @@ const footerData = {
 };
 
 // --- Footer Component ---
-export default function Footer() {
+export default async function Footer() {
     const currentYear = new Date().getFullYear();
+    const settings = await getSiteSettings();
+    const brandDescription = settings?.footerDescription || footerData.brand.description;
+    const charityNumber = settings?.charityNumber || footerData.brand.charityNumber;
+    const contactEmail = settings?.contactEmail || footerData.contact.email;
+    const socials = [
+        { icon: FaFacebookF, ariaLabel: "Facebook", href: settings?.facebookUrl || footerData.socials[0].href },
+        { icon: FaInstagram, ariaLabel: "Instagram", href: settings?.instagramUrl || footerData.socials[1].href },
+        { icon: FaLinkedinIn, ariaLabel: "LinkedIn", href: settings?.linkedinUrl || footerData.socials[2].href },
+    ];
 
     return (
         <footer className="bg-neutral text-neutral-content mt-12">
@@ -52,10 +62,10 @@ export default function Footer() {
                         )}
                     </Link>
                     <p className="text-neutral-content/80 mb-4">
-                        {footerData.brand.description}
+                        {brandDescription}
                     </p>
                     <p className="text-neutral-content/80">
-                        Charity Org: {footerData.brand.charityNumber}
+                        Charity Org: {charityNumber}
                     </p>
                 </aside>
 
@@ -73,14 +83,14 @@ export default function Footer() {
                 <nav className="flex flex-col gap-3 lg:ml-auto">
                     {/* Get in Touch Section */}
                     <h6 className="text-sm font-bold uppercase tracking-wider text-neutral-content mb-2">Get in Touch</h6>
-                    <a href={`mailto:${footerData.contact.email}`} className="hover:text-secondary transition-colors break-all mb-4">
-                        {footerData.contact.email}
+                    <a href={`mailto:${contactEmail}`} className="hover:text-secondary transition-colors break-all mb-4">
+                        {contactEmail}
                     </a>
 
                     {/* Follow Us Section */}
                     <h6 className="text-sm font-bold uppercase tracking-wider text-neutral-content mb-2">Follow Us</h6>
                     <div className="flex gap-4">
-                        {footerData.socials.map((social, index) => {
+                        {socials.map((social, index) => {
                             const Icon = social.icon;
                             return (
                                 <a

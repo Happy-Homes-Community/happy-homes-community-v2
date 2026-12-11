@@ -36,6 +36,18 @@
     "children": []
   },
   {
+    "title": "Carousel Slides",
+    "slug": "carousel-slides",
+    "path": "outstatic/content/carousel-slides",
+    "children": []
+  },
+  {
+    "title": "Offers",
+    "slug": "offers",
+    "path": "outstatic/content/offers",
+    "children": []
+  },
+  {
     "title": "Policies",
     "slug": "policies",
     "path": "outstatic/content/policies",

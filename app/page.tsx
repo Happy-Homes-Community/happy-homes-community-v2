@@ -4,6 +4,7 @@ import { getPageData } from "@/app/lib/contentParser";
 import type { LandingPageData } from "@/app/types/content";
 import { getUpcomingEvents } from "@/app/lib/events";
 import { getPublishedPartners } from "@/app/lib/partners";
+import { getCarouselSlides, getMissionContent, getPublishedOffers } from "@/app/lib/homeContent";
 import { eventsData, missionData, offersData, partnersData } from "@/app/data";
 import OfferCard from "@/app/components/OfferCard";
 import UpcomingEventCard from "@/app/components/UpcomingEventCard";
@@ -11,7 +12,9 @@ import PartnerLogos from "@/app/components/PartnerLogos";
 
 export default async function Home() {
     // Slides come from the files in public/carousel/ (no hard-coded list)
-    const carouselImages = await getCarouselImages();
+    const fileCarouselImages = await getCarouselImages();
+    const cmsCarouselImages = await getCarouselSlides();
+    const carouselImages = cmsCarouselImages.length > 0 ? cmsCarouselImages : fileCarouselImages;
     const landing = await getPageData<LandingPageData>("pages", "landing", ["welcomeMessage"]);
 
     const contentParagraphs = landing?.content
@@ -40,6 +43,25 @@ export default async function Home() {
         })
         : eventsData;
 
+    const cmsMission = await getMissionContent();
+    const mission = cmsMission
+        ? {
+            title: cmsMission.title,
+            paragraphs: cmsMission.paragraphs,
+            tagline: cmsMission.tagline,
+        }
+        : missionData;
+
+    const cmsOffers = await getPublishedOffers();
+    const offers = cmsOffers.length > 0
+        ? cmsOffers.map((offer) => ({
+            id: offer.slug,
+            title: offer.title,
+            description: offer.description,
+            imageUrl: offer.image || "",
+        }))
+        : offersData;
+
     const cmsPartners = await getPublishedPartners();
     const partners = cmsPartners.length > 0
         ? cmsPartners.map((partner) => ({
@@ -65,15 +87,15 @@ export default async function Home() {
                 {/* Mission Section */}
                 <section className="max-w-4xl mx-auto px-4 py-20">
                     <div className="bg-white bg-opacity-50 rounded-3xl p-8 md:p-12 shadow-sm text-center">
-                        <h2 className="text-3xl font-bold mb-6 text-primary">{missionData.title}</h2>
+                        <h2 className="text-3xl font-bold mb-6 text-primary">{mission.title}</h2>
                         <div className="max-w-3xl mx-auto space-y-4 text-lg leading-relaxed text-gray-700 mb-10">
-                            {missionData.paragraphs.map((paragraph, index) => (
+                            {mission.paragraphs.map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
                             ))}
                         </div>
 
                         <p className="text-xl md:text-2xl font-bold text-primary">
-                            {missionData.tagline}
+                            {mission.tagline}
                         </p>
                     </div>
                 </section>
@@ -82,7 +104,7 @@ export default async function Home() {
                 <section className="max-w-7xl mx-auto px-4 py-12 text-center">
                     <h2 className="text-3xl font-bold mb-10 text-primary">What We Offer</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {offersData.map((offer) => (
+                        {offers.map((offer) => (
                             <OfferCard key={offer.id} {...offer} />
                         ))}
                     </div>

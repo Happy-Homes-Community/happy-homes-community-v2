@@ -17,7 +17,7 @@
       "slug": "landing",
       "status": "published",
       "title": "Landing",
-      "welcomeMessage": "Welcome to Happy Homes Community, test change"
+      "welcomeMessage": "Welcome to Happy Homes Community"
     },
     {
       "__outstatic": {
@@ -108,8 +108,41 @@
       "collection": "_singletons",
       "publishedAt": "2026-05-21T14:12:15.896Z",
       "slug": "our-mission",
-      "status": "draft",
+      "status": "published",
       "title": "Our Mission"
+    },
+    {
+      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/workshops-training.mdx" },
+      "author": { "name": "Happy Homes Community", "picture": "" },
+      "collection": "offers",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "slug": "workshops-training",
+      "status": "published",
+      "title": "Workshops & Training",
+      "description": "Skills workshops, training and climate change awareness sessions, where we learn from one another.",
+      "image": "/images/meeting.jpg"
+    },
+    {
+      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/wellbeing-connection.mdx" },
+      "author": { "name": "Happy Homes Community", "picture": "" },
+      "collection": "offers",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "slug": "wellbeing-connection",
+      "status": "published",
+      "title": "Wellbeing & Connection",
+      "description": "Health and wellbeing sessions, sports and physical activities, group walks, social trips and community engagement.",
+      "image": "/images/community.jpg"
+    },
+    {
+      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/advice-advocacy.mdx" },
+      "author": { "name": "Happy Homes Community", "picture": "" },
+      "collection": "offers",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "slug": "advice-advocacy",
+      "status": "published",
+      "title": "Advice & Advocacy",
+      "description": "Tailored advice to help newcomers settle in, and a voice for socially excluded families in the wider community.",
+      "image": "/images/fozia-award.jpg"
     }
   ]
 }

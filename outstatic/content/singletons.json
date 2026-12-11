@@ -1,5 +1,13 @@
 [
   {
+    "title": "Site Settings",
+    "slug": "site-settings",
+    "directory": "outstatic/content/_singletons",
+    "path": "outstatic/content/_singletons/site-settings.md",
+    "publishedAt": "2026-12-11T00:00:00.000Z",
+    "status": "published"
+  },
+  {
     "title": "About",
     "slug": "about",
     "directory": "outstatic/content/_singletons",

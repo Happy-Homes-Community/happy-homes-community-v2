@@ -1,7 +1,7 @@
 ---
 publishedAt: "2026-05-21T14:12:15.896Z"
 title: "Our Mission"
-status: "draft"
+status: "published"
 author:
   name: "Adnan Gondal"
   picture: "https://avatars.githubusercontent.com/u/43793942?v=4"

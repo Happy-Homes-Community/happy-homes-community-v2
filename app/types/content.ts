@@ -64,6 +64,28 @@ export interface PartnerPageData extends BasePageData {
     websiteUrl?: string;
 }
 
+export interface CarouselSlidePageData extends BasePageData {
+    image: string;
+    alt: string;
+    order?: number;
+    active?: boolean;
+}
+
+export interface OfferPageData extends BasePageData {
+    description: string;
+    image?: string;
+}
+
+export interface SiteSettingsPageData extends BasePageData {
+    contactName: string;
+    contactEmail: string;
+    charityNumber: string;
+    footerDescription: string;
+    facebookUrl?: string;
+    instagramUrl?: string;
+    linkedinUrl?: string;
+}
+
 export interface PolicyPageData extends BasePageData {
     lastUpdated: string;
     reviewStatus?: string;
@@ -72,4 +94,4 @@ export interface PolicyPageData extends BasePageData {
 
 
 // Union type for type safety
-export type PageData = LandingPageData | AboutPageData | EventPageData | PartnerPageData | PolicyPageData;
+export type PageData = LandingPageData | AboutPageData | EventPageData | PartnerPageData | CarouselSlidePageData | OfferPageData | SiteSettingsPageData | PolicyPageData;

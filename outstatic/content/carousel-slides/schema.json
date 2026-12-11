@@ -1,0 +1,10 @@
+{
+  "title": "carousel-slides",
+  "type": "object",
+  "properties": {
+    "image": { "description": "Carousel image", "fieldType": "Image", "dataType": "image", "title": "image" },
+    "alt": { "description": "Accessible image description", "fieldType": "String", "dataType": "string", "title": "alt" },
+    "order": { "description": "Display order", "fieldType": "Number", "dataType": "number", "title": "order" },
+    "active": { "description": "Show this slide", "fieldType": "Boolean", "dataType": "boolean", "title": "active" }
+  }
+}
