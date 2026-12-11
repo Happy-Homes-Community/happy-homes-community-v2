@@ -1,0 +1,8 @@
+{
+  "title": "work",
+  "type": "object",
+  "properties": {
+    "icon": { "description": "Work area emoji", "fieldType": "String", "dataType": "string", "title": "icon" },
+    "image": { "description": "Work area card image", "fieldType": "Image", "dataType": "image", "title": "image" }
+  }
+}

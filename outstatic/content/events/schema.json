@@ -1,0 +1,30 @@
+{
+  "title": "events",
+  "type": "object",
+  "properties": {
+    "eventDate": {
+      "description": "Event date",
+      "fieldType": "Date",
+      "dataType": "date",
+      "title": "eventDate"
+    },
+    "location": {
+      "description": "Event location",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "location"
+    },
+    "posterImage": {
+      "description": "Poster or cover image",
+      "fieldType": "Image",
+      "dataType": "image",
+      "title": "posterImage"
+    },
+    "externalLink": {
+      "description": "Optional external registration or information link",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "externalLink"
+    }
+  }
+}

@@ -7,5 +7,17 @@ export type BlogPost = {
     imageUrl: string;
     isPdf: boolean;
     pdfUrl?: string;
-    content?: string; // Markdown or text for the actual webpage
+    content?: string;
 };
+
+export interface BlogDocument {
+    title: string;
+    slug: string;
+    publishedAt: string;
+    status: "published" | "draft";
+    description: string;
+    coverImage: string;
+    isPdf: boolean;
+    pdfUrl?: string;
+    content: string;
+}

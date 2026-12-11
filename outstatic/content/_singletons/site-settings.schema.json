@@ -1,0 +1,13 @@
+{
+  "title": "Site Settings",
+  "type": "object",
+  "properties": {
+    "contactName": { "description": "Primary contact name", "fieldType": "String", "dataType": "string", "title": "contactName" },
+    "contactEmail": { "description": "Primary contact email", "fieldType": "String", "dataType": "string", "title": "contactEmail" },
+    "charityNumber": { "description": "Registered charity number", "fieldType": "String", "dataType": "string", "title": "charityNumber" },
+    "footerDescription": { "description": "Footer description", "fieldType": "Text", "dataType": "string", "title": "footerDescription" },
+    "facebookUrl": { "description": "Facebook URL", "fieldType": "String", "dataType": "string", "title": "facebookUrl" },
+    "instagramUrl": { "description": "Instagram URL", "fieldType": "String", "dataType": "string", "title": "instagramUrl" },
+    "linkedinUrl": { "description": "LinkedIn URL", "fieldType": "String", "dataType": "string", "title": "linkedinUrl" }
+  }
+}

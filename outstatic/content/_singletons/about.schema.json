@@ -1,0 +1,26 @@
+{
+  "title": "About",
+  "type": "object",
+  "properties": {
+    "goalTitle": { "description": "Goal section title", "fieldType": "String", "dataType": "string", "title": "goalTitle" },
+    "goalImage": { "description": "Goal section image", "fieldType": "Image", "dataType": "image", "title": "goalImage" },
+    "goalParagraphOne": { "description": "First goal paragraph", "fieldType": "Text", "dataType": "string", "title": "goalParagraphOne" },
+    "goalParagraphTwo": { "description": "Second goal paragraph", "fieldType": "Text", "dataType": "string", "title": "goalParagraphTwo" },
+    "constitutionTitle": { "description": "Constitution section title", "fieldType": "String", "dataType": "string", "title": "constitutionTitle" },
+    "constitutionImage": { "description": "Constitution section image", "fieldType": "Image", "dataType": "image", "title": "constitutionImage" },
+    "constitutionDescription": { "description": "Constitution description", "fieldType": "Text", "dataType": "string", "title": "constitutionDescription" },
+    "constitutionPointOne": { "description": "Constitution point one", "fieldType": "String", "dataType": "string", "title": "constitutionPointOne" },
+    "constitutionPointTwo": { "description": "Constitution point two", "fieldType": "String", "dataType": "string", "title": "constitutionPointTwo" },
+    "constitutionPointThree": { "description": "Constitution point three", "fieldType": "String", "dataType": "string", "title": "constitutionPointThree" },
+    "constitutionPointFour": { "description": "Constitution point four", "fieldType": "String", "dataType": "string", "title": "constitutionPointFour" },
+    "workTitle": { "description": "Work section title", "fieldType": "String", "dataType": "string", "title": "workTitle" },
+    "workImage": { "description": "Our Work section image", "fieldType": "Image", "dataType": "image", "title": "workImage" },
+    "workDescription": { "description": "Work section description", "fieldType": "Text", "dataType": "string", "title": "workDescription" },
+    "peopleTitle": { "description": "People section title", "fieldType": "String", "dataType": "string", "title": "peopleTitle" },
+    "peopleImage": { "description": "Our People section image", "fieldType": "Image", "dataType": "image", "title": "peopleImage" },
+    "peopleDescription": { "description": "People section description", "fieldType": "Text", "dataType": "string", "title": "peopleDescription" },
+    "ctaMessage": { "description": "Join the team message", "fieldType": "String", "dataType": "string", "title": "ctaMessage" },
+    "ctaButtonText": { "description": "Join the team button text", "fieldType": "String", "dataType": "string", "title": "ctaButtonText" },
+    "ctaLink": { "description": "Join the team link", "fieldType": "String", "dataType": "string", "title": "ctaLink" }
+  }
+}

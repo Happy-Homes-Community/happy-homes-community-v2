@@ -1,0 +1,10 @@
+{
+  "title": "team",
+  "type": "object",
+  "properties": {
+    "role": { "description": "Team role", "fieldType": "String", "dataType": "string", "title": "role" },
+    "category": { "description": "leadership or volunteer", "fieldType": "String", "dataType": "string", "title": "category" },
+    "emoji": { "description": "Optional profile emoji", "fieldType": "String", "dataType": "string", "title": "emoji" },
+    "photo": { "description": "Optional profile photo", "fieldType": "Image", "dataType": "image", "title": "photo" }
+  }
+}

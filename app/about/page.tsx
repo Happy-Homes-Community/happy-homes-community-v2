@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, Heart, ShieldCheck, Globe, Sprout, Brain, Trophy, Scale, Handshake } from 'lucide-react';
+import { CheckCircle2, Heart } from 'lucide-react';
 
 // --- About Page Data ---
 const aboutContent = {
@@ -55,7 +55,75 @@ const aboutContent = {
     }
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+    const { getAboutData, getTeamMembers, getWorkItems } = await import("@/app/lib/about");
+    const [cmsAbout, cmsTeam, cmsWork] = await Promise.all([
+        getAboutData(),
+        getTeamMembers(),
+        getWorkItems(),
+    ]);
+
+    const content = {
+        goal: {
+            title: cmsAbout?.goalTitle || aboutContent.goal.title,
+            image: cmsAbout?.goalImage || "",
+            paragraphs: cmsAbout
+                ? [cmsAbout.goalParagraphOne, cmsAbout.goalParagraphTwo].filter(Boolean)
+                : aboutContent.goal.paragraphs,
+        },
+        constitution: {
+            title: cmsAbout?.constitutionTitle || aboutContent.constitution.title,
+            image: cmsAbout?.constitutionImage || "",
+            description: cmsAbout?.constitutionDescription || aboutContent.constitution.description,
+            points: cmsAbout
+                ? [
+                    cmsAbout.constitutionPointOne,
+                    cmsAbout.constitutionPointTwo,
+                    cmsAbout.constitutionPointThree,
+                    cmsAbout.constitutionPointFour,
+                ].filter(Boolean)
+                : aboutContent.constitution.points,
+        },
+        work: {
+            title: cmsAbout?.workTitle || aboutContent.work.title,
+            image: cmsAbout?.workImage || "",
+            description: cmsAbout?.workDescription || aboutContent.work.description,
+            programs: cmsWork.length > 0
+                ? cmsWork.map((item) => ({ label: item.title, icon: item.icon || "", image: item.image || "" }))
+                : aboutContent.work.programs,
+        },
+        people: {
+            title: cmsAbout?.peopleTitle || aboutContent.people.title,
+            image: cmsAbout?.peopleImage || "",
+            description: cmsAbout?.peopleDescription || aboutContent.people.description,
+            leadership: cmsTeam.filter((person) => person.category === "leadership").map((person) => ({
+                role: person.role,
+                name: person.title,
+                emoji: person.emoji || "",
+                photo: person.photo,
+            })).length > 0
+                ? cmsTeam.filter((person) => person.category === "leadership").map((person) => ({
+                    role: person.role,
+                    name: person.title,
+                    emoji: person.emoji || "",
+                    photo: person.photo,
+                }))
+                : aboutContent.people.leadership,
+            volunteers: cmsTeam.filter((person) => person.category === "volunteer").length > 0
+                ? {
+                    role: "Volunteer Team",
+                    names: cmsTeam.filter((person) => person.category === "volunteer").map((person) => person.title),
+                    emoji: cmsTeam.find((person) => person.category === "volunteer")?.emoji || "🧑‍💻",
+                }
+                : aboutContent.people.volunteers,
+            cta: {
+                message: cmsAbout?.ctaMessage || aboutContent.people.cta.message,
+                buttonText: cmsAbout?.ctaButtonText || aboutContent.people.cta.buttonText,
+                href: cmsAbout?.ctaLink || aboutContent.people.cta.href,
+            },
+        },
+    };
+
     return (
     <main className="bg-base-100 font-sans">
 
@@ -71,15 +139,19 @@ export default function AboutPage() {
         <section className="max-w-7xl mx-auto px-8 py-16">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <h2 className="text-3xl font-bold text-primary mb-6">{aboutContent.goal.title}</h2>
-                    {aboutContent.goal.paragraphs.map((p, i) => (
+                    <h2 className="text-3xl font-bold text-primary mb-6">{content.goal.title}</h2>
+                    {content.goal.paragraphs.map((p, i) => (
                         <p key={i} className="text-lg text-gray-700 leading-relaxed mb-4">
                             {p}
                         </p>
                     ))}
                 </div>
-                <div className="bg-neutral/5 p-10 rounded-3xl border border-neutral/10 flex items-center justify-center">
-                    <Heart className="w-32 h-32 text-secondary opacity-40" />
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-neutral/10 bg-neutral/5">
+                    {content.goal.image ? (
+                        <img src={content.goal.image} alt="Our goal" className="h-full w-full object-cover" />
+                    ) : (
+                        <div className="h-full flex items-center justify-center"><Heart className="w-32 h-32 text-secondary opacity-40" /></div>
+                    )}
                 </div>
             </div>
         </section>
@@ -87,11 +159,17 @@ export default function AboutPage() {
         {/* 3. Our Constitution Section */}
         <section className="bg-white py-16">
             <div className="max-w-7xl mx-auto px-8 text-center">
-                <h2 className="text-3xl font-bold text-primary mb-4">{aboutContent.constitution.title}</h2>
-                <p className="text-gray-600 mb-10 max-w-2xl mx-auto">{aboutContent.constitution.description}</p>
+                <h2 className="text-3xl font-bold text-primary mb-4">{content.constitution.title}</h2>
+                <p className="text-gray-600 mb-8 max-w-2xl mx-auto">{content.constitution.description}</p>
+
+                {content.constitution.image && (
+                    <div className="mx-auto mb-8 aspect-[16/5] w-full max-w-4xl overflow-hidden rounded-2xl bg-base-100">
+                        <img src={content.constitution.image} alt="Our constitution" className="h-full w-full object-cover" />
+                    </div>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {aboutContent.constitution.points.map((point, index) => (
+                    {content.constitution.points.map((point, index) => (
                         <div key={index} className="flex flex-col items-center p-6 bg-base-100 rounded-2xl shadow-sm border-b-4 border-secondary">
                             <CheckCircle2 className="text-secondary w-8 h-8 mb-4" />
                             <p className="font-bold text-gray-800">{point}</p>
@@ -103,14 +181,27 @@ export default function AboutPage() {
 
         {/* 4. Our Work Section */}
         <section className="max-w-7xl mx-auto px-8 py-16">
-            <h2 className="text-3xl font-bold text-primary mb-4 text-center">{aboutContent.work.title}</h2>
-            <p className="text-gray-600 mb-10 text-center max-w-2xl mx-auto">{aboutContent.work.description}</p>
+            <h2 className="text-3xl font-bold text-primary mb-4 text-center">{content.work.title}</h2>
+            <p className="text-gray-600 mb-8 text-center max-w-2xl mx-auto">{content.work.description}</p>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {aboutContent.work.programs.map((program, index) => (
-                    <div key={index} className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-neutral/5 flex flex-col items-center text-center">
-                        <span className="text-4xl mb-3">{program.icon}</span>
-                        <h3 className="font-bold text-gray-800">{program.label}</h3>
+            {content.work.image && (
+                <div className="mx-auto mb-10 aspect-[16/6] w-full max-w-5xl overflow-hidden rounded-2xl bg-white">
+                    <img src={content.work.image} alt="Our work" className="h-full w-full object-cover" />
+                </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {content.work.programs.map((program, index) => (
+                    <div key={index} className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-neutral/5 overflow-hidden flex flex-col items-center text-center">
+                        {program.image ? (
+                            <div className="aspect-[16/10] w-full overflow-hidden">
+                                <img src={program.image} alt={program.label} className="h-full w-full object-cover" />
+                            </div>
+                        ) : null}
+                        <div className="p-5">
+                            {program.icon && <span className="text-4xl mb-3 block">{program.icon}</span>}
+                            <h3 className="font-bold text-gray-800">{program.label}</h3>
+                        </div>
                     </div>
                 ))}
             </div>
@@ -121,16 +212,24 @@ export default function AboutPage() {
         <section className="py-16 px-8">
             <div className="max-w-7xl mx-auto">
                 <div className="text-center mb-12">
-                    <h2 className="text-3xl font-bold text-primary mb-4">{aboutContent.people.title}</h2>
-                    <p className="text-gray-600 max-w-2xl mx-auto">{aboutContent.people.description}</p>
+                    <h2 className="text-3xl font-bold text-primary mb-4">{content.people.title}</h2>
+                    <p className="text-gray-600 max-w-2xl mx-auto">{content.people.description}</p>
                 </div>
+
+                {content.people.image && (
+                    <div className="mx-auto mb-10 aspect-[16/6] w-full max-w-5xl overflow-hidden rounded-2xl bg-white">
+                        <img src={content.people.image} alt="Our people" className="h-full w-full object-cover" />
+                    </div>
+                )}
 
                 {/* Leadership Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                    {aboutContent.people.leadership.map((person, index) => (
+                    {content.people.leadership.map((person, index) => (
                         <div key={index} className="bg-white rounded-3xl p-8 text-center shadow-sm border border-black/5">
-                            <div className="text-5xl mb-4 bg-base-100 w-20 h-20 flex items-center justify-center rounded-full mx-auto">
-                                {person.emoji}
+                            <div className="text-5xl mb-4 bg-base-100 w-20 h-20 flex items-center justify-center rounded-full mx-auto overflow-hidden">
+                                {person.photo ? (
+                                    <img src={person.photo} alt={person.name} className="w-full h-full object-cover" />
+                                ) : person.emoji}
                             </div>
                             <h3 className="text-xl font-bold text-gray-900">{person.name}</h3>
                             <p className="text-secondary font-bold uppercase tracking-wider text-xs">{person.role}</p>
@@ -140,11 +239,11 @@ export default function AboutPage() {
 
                 {/* Volunteer Bar */}
                 <div className="bg-white rounded-3xl p-8 flex flex-col md:flex-row items-center gap-6 shadow-sm border-l-8 border-secondary mb-10">
-                    <div className="text-5xl">{aboutContent.people.volunteers.emoji}</div>
+                    <div className="text-5xl">{content.people.volunteers.emoji}</div>
                     <div className="text-center md:text-left">
-                        <h3 className="text-xl font-bold text-gray-900">{aboutContent.people.volunteers.role}</h3>
+                        <h3 className="text-xl font-bold text-gray-900">{content.people.volunteers.role}</h3>
                         <p className="text-gray-600 mt-1">
-                            {aboutContent.people.volunteers.names.join(", ")}
+                            {content.people.volunteers.names.join(", ")}
                         </p>
                     </div>
                 </div>
@@ -152,12 +251,12 @@ export default function AboutPage() {
                 {/* Join the Team CTA */}
                 <div className="text-center bg-white/50 backdrop-blur-sm border border-neutral/10 rounded-2xl py-6 px-4 max-w-2xl mx-auto">
                     <p className="text-gray-700 text-lg">
-                        {aboutContent.people.cta.message}{" "}
+                        {content.people.cta.message}{" "}
                         <Link
-                            href={aboutContent.people.cta.href}
+                            href={content.people.cta.href}
                             className="text-primary font-bold hover:text-secondary underline decoration-2 underline-offset-4 transition-colors"
                         >
-                            {aboutContent.people.cta.buttonText}
+                            {content.people.cta.buttonText}
                         </Link>
                     </p>
                 </div>
