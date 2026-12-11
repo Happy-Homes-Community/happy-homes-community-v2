@@ -31,11 +31,13 @@ export default function EventCard({ month, day, title, description, imageUrl, li
                 </div>
 
                 {/* Action Button */}
-                <div className="card-actions justify-start mt-4">
-                    <Link href={link} className="text-primary text-sm font-bold hover:underline">
-                        Read More
-                    </Link>
-                </div>
+                {link && link !== "#" && (
+                    <div className="card-actions justify-start mt-4">
+                        <Link href={link} className="text-primary text-sm font-bold hover:underline">
+                            Read More
+                        </Link>
+                    </div>
+                )}
             </div>
 
 

@@ -1,5 +1,9 @@
 import HeroCarousel from "@/app/components/HeroCarousel";
 import { getCarouselImages } from "@/app/lib/carouselImages";
+import { getPageData } from "@/app/lib/contentParser";
+import type { LandingPageData } from "@/app/types/content";
+import { getUpcomingEvents } from "@/app/lib/events";
+import { getPublishedPartners } from "@/app/lib/partners";
 import { eventsData, missionData, offersData, partnersData } from "@/app/data";
 import OfferCard from "@/app/components/OfferCard";
 import UpcomingEventCard from "@/app/components/UpcomingEventCard";
@@ -8,13 +12,54 @@ import PartnerLogos from "@/app/components/PartnerLogos";
 export default async function Home() {
     // Slides come from the files in public/carousel/ (no hard-coded list)
     const carouselImages = await getCarouselImages();
+    const landing = await getPageData<LandingPageData>("pages", "landing", ["welcomeMessage"]);
+
+    const contentParagraphs = landing?.content
+        .trim()
+        .split(/\n\s*\n/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean) ?? [];
+
+    const heroHeadline = landing?.welcomeMessage || "Welcome to Happy Homes Community";
+    const heroDescription = contentParagraphs[1]
+        || "Empowering families with care, support, and community connection.";
+
+    const cmsUpcomingEvents = await getUpcomingEvents(3);
+    const upcomingEvents = cmsUpcomingEvents.length > 0
+        ? cmsUpcomingEvents.map((event) => {
+            const eventDate = new Date(event.eventDate);
+            return {
+                id: event.slug,
+                month: eventDate.toLocaleString("en-GB", { month: "short" }),
+                day: eventDate.toLocaleString("en-GB", { day: "2-digit" }),
+                title: event.title,
+                description: event.content.split("\n").find((line) => line.trim())?.replace(/^#+\s*/, "") || "",
+                imageUrl: event.posterImage || "",
+                link: event.externalLink || "#",
+            };
+        })
+        : eventsData;
+
+    const cmsPartners = await getPublishedPartners();
+    const partners = cmsPartners.length > 0
+        ? cmsPartners.map((partner) => ({
+            id: partner.slug,
+            name: partner.title,
+            logoUrl: partner.logoUrl,
+            websiteUrl: partner.websiteUrl || "#",
+        }))
+        : partnersData;
 
     return (
         <div>
             <main className="min-h-screen bg-base-100 font-sans pb-16">
                 {/* Hero Section */}
                 <section className="relative w-full max-w-7xl mx-auto px-4 pt-6 pb-6">
-                    <HeroCarousel images={carouselImages} />
+                    <HeroCarousel
+                        images={carouselImages}
+                        headline={heroHeadline}
+                        description={heroDescription}
+                    />
                 </section>
 
                 {/* Mission Section */}
@@ -47,14 +92,14 @@ export default async function Home() {
                 <section className="max-w-7xl mx-auto px-4 py-16 text-center">
                     <h2 className="text-3xl font-bold mb-10 text-primary">Upcoming Events</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {eventsData.map((event) => (
+                        {upcomingEvents.map((event) => (
                             <UpcomingEventCard key={event.id} {...event} />
                         ))}
                     </div>
                 </section>
 
                 {/* Who we work with Section */}
-                <PartnerLogos partners={partnersData} />
+                <PartnerLogos partners={partners} />
 
             </main>
         </div>

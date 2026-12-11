@@ -4,5 +4,41 @@
     "slug": "pages",
     "path": "outstatic/content/pages",
     "children": []
+  },
+  {
+    "title": "Events",
+    "slug": "events",
+    "path": "outstatic/content/events",
+    "children": []
+  },
+  {
+    "title": "Partners",
+    "slug": "partners",
+    "path": "outstatic/content/partners",
+    "children": []
+  },
+  {
+    "title": "Team",
+    "slug": "team",
+    "path": "outstatic/content/team",
+    "children": []
+  },
+  {
+    "title": "Work",
+    "slug": "work",
+    "path": "outstatic/content/work",
+    "children": []
+  },
+  {
+    "title": "Blog",
+    "slug": "blog",
+    "path": "outstatic/content/blog",
+    "children": []
+  },
+  {
+    "title": "Policies",
+    "slug": "policies",
+    "path": "outstatic/content/policies",
+    "children": []
   }
 ]
