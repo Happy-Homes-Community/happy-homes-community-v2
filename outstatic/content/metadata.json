@@ -1,6 +1,6 @@
 {
-  "commit": "d6b183bb12b3ded3c8e16d7c36228730fb13445d",
-  "generated": "2026-12-22T18:31:42.116Z",
+  "commit": "72c00a86b01f121378bee6cb241005be2cfb2acd",
+  "generated": "2026-12-22T18:32:16.978Z",
   "metadata": [
     {
       "__outstatic": {
@@ -136,23 +136,6 @@
     },
     {
       "__outstatic": {
-        "commit": "e9558cab1fa0c65748751aed9af55e11f310b6b8",
-        "hash": "977294955",
-        "path": "outstatic/content/pages/landing.mdx"
-      },
-      "author": {
-        "name": "Adnan Gondal",
-        "picture": "https://avatars.githubusercontent.com/u/43793942?v=4"
-      },
-      "collection": "pages",
-      "publishedAt": "2026-02-06T18:12:17.877Z",
-      "slug": "landing",
-      "status": "published",
-      "title": "Landing",
-      "welcomeMessage": "Welcome to Happy Homes Community"
-    },
-    {
-      "__outstatic": {
         "commit": "d6b183bb12b3ded3c8e16d7c36228730fb13445d",
         "hash": "894308957",
         "path": "outstatic/content/_singletons/our-mission.md"
@@ -166,6 +149,23 @@
       "slug": "our-mission",
       "status": "published",
       "title": "Our Mission"
+    },
+    {
+      "__outstatic": {
+        "commit": "72c00a86b01f121378bee6cb241005be2cfb2acd",
+        "hash": "876808500",
+        "path": "outstatic/content/pages/landing.mdx"
+      },
+      "author": {
+        "name": "Adnan Gondal",
+        "picture": "https://avatars.githubusercontent.com/u/43793942?v=4"
+      },
+      "collection": "pages",
+      "publishedAt": "2026-02-06T18:12:17.877Z",
+      "slug": "landing",
+      "status": "published",
+      "title": "Landing",
+      "welcomeMessage": "Welcome to Happy Homes Community"
     }
   ]
 }
