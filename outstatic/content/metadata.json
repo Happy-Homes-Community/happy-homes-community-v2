@@ -1,6 +1,6 @@
 {
-  "commit": "3b52b8a661b88c42e063730e7e342d8b2d4bf5c8",
-  "generated": "2026-12-22T18:30:01.808Z",
+  "commit": "e9558cab1fa0c65748751aed9af55e11f310b6b8",
+  "generated": "2026-12-22T18:30:35.564Z",
   "metadata": [
     {
       "__outstatic": {
@@ -152,8 +152,8 @@
     },
     {
       "__outstatic": {
-        "commit": "3b52b8a661b88c42e063730e7e342d8b2d4bf5c8",
-        "hash": "1952898416",
+        "commit": "e9558cab1fa0c65748751aed9af55e11f310b6b8",
+        "hash": "977294955",
         "path": "outstatic/content/pages/landing.mdx"
       },
       "author": {
@@ -164,7 +164,7 @@
       "publishedAt": "2026-02-06T18:12:17.877Z",
       "slug": "landing",
       "status": "published",
-      "title": "Landing.",
+      "title": "Landing",
       "welcomeMessage": "Welcome to Happy Homes Community"
     }
   ]
