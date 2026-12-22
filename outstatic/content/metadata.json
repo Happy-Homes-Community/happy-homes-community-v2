@@ -1,6 +1,6 @@
 {
-  "commit": "72c00a86b01f121378bee6cb241005be2cfb2acd",
-  "generated": "2026-12-22T18:32:16.978Z",
+  "commit": "435a8f6ca1ae66d02d35119604d69610b111bf2b",
+  "generated": "2026-12-22T18:35:07.866Z",
   "metadata": [
     {
       "__outstatic": {
@@ -152,8 +152,8 @@
     },
     {
       "__outstatic": {
-        "commit": "72c00a86b01f121378bee6cb241005be2cfb2acd",
-        "hash": "876808500",
+        "commit": "435a8f6ca1ae66d02d35119604d69610b111bf2b",
+        "hash": "869167728",
         "path": "outstatic/content/pages/landing.mdx"
       },
       "author": {
