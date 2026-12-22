@@ -14,7 +14,13 @@ const TIME_INTERVAL = 10 * 1000;
 // On mobile the hero is just its natural height and does not stretch.
 // Layout (all screen sizes): teal welcome banner on top, image carousel overlapping its lower
 // edge so the two blend into each other while staying visually separate.
-export default function HeroCarousel({ images }: { images: CarouselImage[] }) {
+interface HeroCarouselProps {
+    images: CarouselImage[];
+    headline: string;
+    description: string;
+}
+
+export default function HeroCarousel({ images, headline, description }: HeroCarouselProps) {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     // Auto-play the carousel every TIME_INTERVAL milliseconds.
@@ -24,7 +30,7 @@ export default function HeroCarousel({ images }: { images: CarouselImage[] }) {
         }, TIME_INTERVAL);
 
         return () => clearInterval(timer);
-    }, [currentIndex, images.length]);
+    }, [images.length]);
 
     const prevSlide = () => {
         setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -39,16 +45,11 @@ export default function HeroCarousel({ images }: { images: CarouselImage[] }) {
 
             {/* Welcome banner: the first thing visitors read */}
             <div className="flex-1 flex flex-col justify-center bg-gradient-to-br from-neutral to-[#1d4d49] text-neutral-content rounded-3xl shadow-lg px-6 md:px-12 pt-8 md:pt-10 pb-16 md:pb-20 text-center">
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 md:mb-8">
-                    <span className="block text-xl md:text-2xl lg:text-3xl font-semibold text-secondary mb-4 md:mb-6">
-                        Welcome to
-                    </span>
-                    <span className="underline decoration-primary decoration-4 md:decoration-[6px] underline-offset-[10px]">
-                        Happy Homes Community
-                    </span>
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 md:mb-8 underline decoration-primary decoration-4 md:decoration-[6px] underline-offset-[10px]">
+                    {headline}
                 </h1>
                 <p className="text-lg md:text-xl lg:text-2xl text-neutral-content/90 max-w-3xl mx-auto leading-relaxed">
-                    Empowering families with care, support, and community connection.
+                    {description}
                 </p>
             </div>
 

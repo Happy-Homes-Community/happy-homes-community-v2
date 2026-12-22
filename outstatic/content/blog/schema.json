@@ -1,0 +1,30 @@
+{
+  "title": "blog",
+  "type": "object",
+  "properties": {
+    "description": {
+      "description": "Short summary shown on the blog card",
+      "fieldType": "Text",
+      "dataType": "string",
+      "title": "description"
+    },
+    "coverImage": {
+      "description": "Card and article cover image",
+      "fieldType": "Image",
+      "dataType": "image",
+      "title": "coverImage"
+    },
+    "isPdf": {
+      "description": "Use this post as a PDF download",
+      "fieldType": "Boolean",
+      "dataType": "boolean",
+      "title": "isPdf"
+    },
+    "pdfUrl": {
+      "description": "Public URL or path for the PDF",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "pdfUrl"
+    }
+  }
+}

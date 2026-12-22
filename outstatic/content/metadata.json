@@ -17,11 +17,87 @@
       "slug": "landing",
       "status": "published",
       "title": "Landing",
-      "welcomeMessage": "Welcome to Happy Homes Community, test change"
+      "welcomeMessage": "Welcome to Happy Homes Community"
     },
     {
       "__outstatic": {
-        "commit": "b6687844166415ddccfbc399bbfc10b26d2e798a",
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/policies/privacy.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
+      "collection": "policies",
+      "publishedAt": "2026-11-28T00:00:00.000Z",
+      "slug": "privacy",
+      "status": "published",
+      "title": "Privacy Policy",
+      "lastUpdated": "28 November 2026",
+      "reviewStatus": "LAST REVIEWED: TBD",
+      "indexable": false
+    },
+    {
+      "__outstatic": {        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/blog/how-to-build-resilient-home.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
+      "collection": "blog",
+      "publishedAt": "2026-04-29T00:00:00.000Z",
+      "slug": "how-to-build-resilient-home",
+      "status": "published",
+      "title": "How to Build a Resilient Home",
+      "description": "A comprehensive guide on the tools and resources available to families facing socioeconomic challenges in our local area.",
+      "coverImage": "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=800&auto=format&fit=crop",
+      "isPdf": false
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/blog/hh-ve-day-report-2025.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
+      "collection": "blog",
+      "publishedAt": "2025-06-01T00:00:00.000Z",
+      "slug": "hh-ve-day-report-2025",
+      "status": "published",
+      "title": "Happy Homes VE Day Report",
+      "description": "Find out how we celebrated VE Day with our community and the impact of our events.",
+      "coverImage": "/blog/images/hh-ve-day-blog.png",
+      "isPdf": true,
+      "pdfUrl": "/blog/documents/VEDAYReport2025.pdf"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/blog/hh-annual-report.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
+      "collection": "blog",
+      "publishedAt": "2025-04-01T00:00:00.000Z",
+      "slug": "hh-annual-report",
+      "status": "published",
+      "title": "Happy Homes Annual Report",
+      "description": "View our detailed yearly report covering progress, initiatives, and community impact.",
+      "coverImage": "/blog/images/hh-annual-report-blog.png",
+      "isPdf": true,
+      "pdfUrl": "/blog/documents/annualreport2025.pdf"
+    },
+    {
+      "__outstatic": {        "commit": "b6687844166415ddccfbc399bbfc10b26d2e798a",
         "hash": "3391883501",
         "path": "outstatic/content/_singletons/our-mission.md"
       },
@@ -32,8 +108,41 @@
       "collection": "_singletons",
       "publishedAt": "2026-05-21T14:12:15.896Z",
       "slug": "our-mission",
-      "status": "draft",
+      "status": "published",
       "title": "Our Mission"
+    },
+    {
+      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/workshops-training.mdx" },
+      "author": { "name": "Happy Homes Community", "picture": "" },
+      "collection": "offers",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "slug": "workshops-training",
+      "status": "published",
+      "title": "Workshops & Training",
+      "description": "Skills workshops, training and climate change awareness sessions, where we learn from one another.",
+      "image": "/images/meeting.jpg"
+    },
+    {
+      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/wellbeing-connection.mdx" },
+      "author": { "name": "Happy Homes Community", "picture": "" },
+      "collection": "offers",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "slug": "wellbeing-connection",
+      "status": "published",
+      "title": "Wellbeing & Connection",
+      "description": "Health and wellbeing sessions, sports and physical activities, group walks, social trips and community engagement.",
+      "image": "/images/community.jpg"
+    },
+    {
+      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/advice-advocacy.mdx" },
+      "author": { "name": "Happy Homes Community", "picture": "" },
+      "collection": "offers",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "slug": "advice-advocacy",
+      "status": "published",
+      "title": "Advice & Advocacy",
+      "description": "Tailored advice to help newcomers settle in, and a voice for socially excluded families in the wider community.",
+      "image": "/images/fozia-award.jpg"
     }
   ]
 }

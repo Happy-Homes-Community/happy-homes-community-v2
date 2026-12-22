@@ -1,5 +1,6 @@
 import React from 'react';
 import { Mail, Info, Send } from 'lucide-react';
+import { getSiteSettings } from '@/app/lib/homeContent';
 
 // --- Contact Page Data ---
 const contactData = {
@@ -30,7 +31,12 @@ const contactData = {
     ]
 };
 
-export default function ContactUsPage() {
+export default async function ContactUsPage() {
+    const settings = await getSiteSettings();
+    const contactEmail = settings?.contactEmail || contactData.contacts[0].email;
+    const contactName = settings?.contactName || contactData.contacts[0].name;
+    const contacts = [{ ...contactData.contacts[0], name: contactName, email: contactEmail }];
+
     return (
         <main className="bg-base-100 font-sans pb-16">
 
@@ -74,7 +80,7 @@ export default function ContactUsPage() {
 
                     {/* RIGHT SIDE: Contact Details */}
                     <div className="p-8 md:p-12 lg:w-1/2 bg-gray-50 flex flex-col justify-center">
-                        {contactData.contacts.map((contact) => {
+                        {contacts.map((contact) => {
                             const Icon = contact.icon;
                             return (
                                 <div key={contact.id} className="flex flex-col h-full">

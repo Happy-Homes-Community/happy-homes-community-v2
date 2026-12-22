@@ -1,0 +1,24 @@
+{
+  "title": "policies",
+  "type": "object",
+  "properties": {
+    "lastUpdated": {
+      "description": "Date shown at the top of the policy",
+      "fieldType": "Date",
+      "dataType": "date",
+      "title": "lastUpdated"
+    },
+    "reviewStatus": {
+      "description": "Optional review or approval status",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "reviewStatus"
+    },
+    "indexable": {
+      "description": "Allow search engines to index this policy",
+      "fieldType": "Boolean",
+      "dataType": "boolean",
+      "title": "indexable"
+    }
+  }
+}

@@ -1,11 +1,7 @@
-export default function RootLayout({
+export default function CmsLayout({
   children
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <html suppressHydrationWarning>
-      <body id="outstatic">{children}</body>
-    </html>
-  )
+  return <div id="outstatic">{children}</div>;
 }

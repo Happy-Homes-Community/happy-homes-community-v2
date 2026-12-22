@@ -1,0 +1,18 @@
+{
+  "title": "partners",
+  "type": "object",
+  "properties": {
+    "logoUrl": {
+      "description": "Partner logo",
+      "fieldType": "Image",
+      "dataType": "image",
+      "title": "logoUrl"
+    },
+    "websiteUrl": {
+      "description": "Optional partner website",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "websiteUrl"
+    }
+  }
+}

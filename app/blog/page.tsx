@@ -1,13 +1,16 @@
 import React from 'react';
 import BlogCard from '../components/BlogCard';
 import { dummyBlogs } from "@/app/blog/blogData";
+import { getPublishedBlogPosts } from "@/app/lib/blog";
 
-export default function BlogPage() {
+export default async function BlogPage() {
 
-    // Sort blogs by date (Newest first / Descending order)
-    const sortedBlogs = [...dummyBlogs].sort((a, b) => {
-        return new Date(b.date).getTime() - new Date(a.date).getTime();
-    });
+    const cmsBlogs = await getPublishedBlogPosts();
+    const sortedBlogs = cmsBlogs.length > 0
+        ? cmsBlogs
+        : [...dummyBlogs].sort((a, b) => {
+            return new Date(b.date).getTime() - new Date(a.date).getTime();
+        });
 
     return (
         <main className="bg-base-100 font-sans min-h-screen pb-20">
