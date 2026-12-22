@@ -1,6 +1,6 @@
 ---
 publishedAt: "2026-05-21T14:12:15.896Z"
-title: "Our Mission-"
+title: "Our Mission"
 status: "published"
 author:
   name: "Adnan Gondal"
@@ -8,7 +8,7 @@ author:
 slug: "our-mission"
 ---
 
-Happy Homes Community is a grassroots charity supporting Women and Families to overcome barriers, improve wellbeing and feel included, valued and connected.
+Happy Homes Community is is a grassroots charity supporting Women and Families to overcome barriers, improve wellbeing and feel included, valued and connected.
 
 Our mission is to promote social inclusion, confidence and independence: bringing people together, reducing isolation and building healthier, stronger and more inclusive communities.
 

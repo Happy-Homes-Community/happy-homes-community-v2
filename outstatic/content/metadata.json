@@ -1,6 +1,6 @@
 {
-  "commit": "2b02269e954318e4e405ae79f3f31a0222e6a153",
-  "generated": "2026-12-22T18:31:07.273Z",
+  "commit": "2ad4af7e601ab0b65a5037fa9c89246b4d7f50ee",
+  "generated": "2026-12-22T18:31:24.373Z",
   "metadata": [
     {
       "__outstatic": {
@@ -153,8 +153,8 @@
     },
     {
       "__outstatic": {
-        "commit": "2b02269e954318e4e405ae79f3f31a0222e6a153",
-        "hash": "3672151733",
+        "commit": "2ad4af7e601ab0b65a5037fa9c89246b4d7f50ee",
+        "hash": "3243203943",
         "path": "outstatic/content/_singletons/our-mission.md"
       },
       "author": {
@@ -165,7 +165,7 @@
       "publishedAt": "2026-05-21T14:12:15.896Z",
       "slug": "our-mission",
       "status": "published",
-      "title": "Our Mission-"
+      "title": "Our Mission"
     }
   ]
 }
