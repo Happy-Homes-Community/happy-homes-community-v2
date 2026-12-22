@@ -1,6 +1,6 @@
 {
-  "commit": "2ad4af7e601ab0b65a5037fa9c89246b4d7f50ee",
-  "generated": "2026-12-22T18:31:24.373Z",
+  "commit": "d6b183bb12b3ded3c8e16d7c36228730fb13445d",
+  "generated": "2026-12-22T18:31:42.116Z",
   "metadata": [
     {
       "__outstatic": {
@@ -153,8 +153,8 @@
     },
     {
       "__outstatic": {
-        "commit": "2ad4af7e601ab0b65a5037fa9c89246b4d7f50ee",
-        "hash": "3243203943",
+        "commit": "d6b183bb12b3ded3c8e16d7c36228730fb13445d",
+        "hash": "894308957",
         "path": "outstatic/content/_singletons/our-mission.md"
       },
       "author": {
