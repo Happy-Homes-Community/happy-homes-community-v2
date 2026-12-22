@@ -1,6 +1,6 @@
 ---
 publishedAt: "2026-05-21T14:12:15.896Z"
-title: "Our Mission"
+title: "Our Mission-"
 status: "published"
 author:
   name: "Adnan Gondal"

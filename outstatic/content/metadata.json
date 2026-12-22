@@ -1,6 +1,6 @@
 {
-  "commit": "e9558cab1fa0c65748751aed9af55e11f310b6b8",
-  "generated": "2026-12-22T18:30:35.564Z",
+  "commit": "2b02269e954318e4e405ae79f3f31a0222e6a153",
+  "generated": "2026-12-22T18:31:07.273Z",
   "metadata": [
     {
       "__outstatic": {
@@ -82,22 +82,6 @@
     },
     {
       "__outstatic": {
-        "commit": "b6687844166415ddccfbc399bbfc10b26d2e798a",
-        "hash": "3391883501",
-        "path": "outstatic/content/_singletons/our-mission.md"
-      },
-      "author": {
-        "name": "Adnan Gondal",
-        "picture": "https://avatars.githubusercontent.com/u/43793942?v=4"
-      },
-      "collection": "_singletons",
-      "publishedAt": "2026-05-21T14:12:15.896Z",
-      "slug": "our-mission",
-      "status": "published",
-      "title": "Our Mission"
-    },
-    {
-      "__outstatic": {
         "commit": "",
         "hash": "",
         "path": "outstatic/content/offers/workshops-training.mdx"
@@ -166,6 +150,22 @@
       "status": "published",
       "title": "Landing",
       "welcomeMessage": "Welcome to Happy Homes Community"
+    },
+    {
+      "__outstatic": {
+        "commit": "2b02269e954318e4e405ae79f3f31a0222e6a153",
+        "hash": "3672151733",
+        "path": "outstatic/content/_singletons/our-mission.md"
+      },
+      "author": {
+        "name": "Adnan Gondal",
+        "picture": "https://avatars.githubusercontent.com/u/43793942?v=4"
+      },
+      "collection": "_singletons",
+      "publishedAt": "2026-05-21T14:12:15.896Z",
+      "slug": "our-mission",
+      "status": "published",
+      "title": "Our Mission-"
     }
   ]
 }
