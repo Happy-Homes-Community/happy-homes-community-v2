@@ -1,24 +1,7 @@
 {
-  "commit": "4197f1d27bb9d61846ee09ed19dd492dc612440a",
-  "generated": "2026-05-21T14:07:31.693Z",
+  "commit": "3b52b8a661b88c42e063730e7e342d8b2d4bf5c8",
+  "generated": "2026-12-22T18:30:01.808Z",
   "metadata": [
-    {
-      "__outstatic": {
-        "commit": "cb6b68cf8d952b436261a3bd660527f01cabcead",
-        "hash": "2792375227",
-        "path": "outstatic/content/pages/landing.mdx"
-      },
-      "author": {
-        "name": "Adnan Gondal",
-        "picture": "https://avatars.githubusercontent.com/u/43793942?v=4"
-      },
-      "collection": "pages",
-      "publishedAt": "2026-02-06T18:12:17.877Z",
-      "slug": "landing",
-      "status": "published",
-      "title": "Landing",
-      "welcomeMessage": "Welcome to Happy Homes Community"
-    },
     {
       "__outstatic": {
         "commit": "",
@@ -30,16 +13,17 @@
         "picture": ""
       },
       "collection": "policies",
+      "indexable": false,
+      "lastUpdated": "28 November 2026",
       "publishedAt": "2026-11-28T00:00:00.000Z",
+      "reviewStatus": "LAST REVIEWED: TBD",
       "slug": "privacy",
       "status": "published",
-      "title": "Privacy Policy",
-      "lastUpdated": "28 November 2026",
-      "reviewStatus": "LAST REVIEWED: TBD",
-      "indexable": false
+      "title": "Privacy Policy"
     },
     {
-      "__outstatic": {        "commit": "",
+      "__outstatic": {
+        "commit": "",
         "hash": "",
         "path": "outstatic/content/blog/how-to-build-resilient-home.mdx"
       },
@@ -48,13 +32,13 @@
         "picture": ""
       },
       "collection": "blog",
+      "coverImage": "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=800&auto=format&fit=crop",
+      "description": "A comprehensive guide on the tools and resources available to families facing socioeconomic challenges in our local area.",
+      "isPdf": false,
       "publishedAt": "2026-04-29T00:00:00.000Z",
       "slug": "how-to-build-resilient-home",
       "status": "published",
-      "title": "How to Build a Resilient Home",
-      "description": "A comprehensive guide on the tools and resources available to families facing socioeconomic challenges in our local area.",
-      "coverImage": "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=800&auto=format&fit=crop",
-      "isPdf": false
+      "title": "How to Build a Resilient Home"
     },
     {
       "__outstatic": {
@@ -67,14 +51,14 @@
         "picture": ""
       },
       "collection": "blog",
+      "coverImage": "/blog/images/hh-ve-day-blog.png",
+      "description": "Find out how we celebrated VE Day with our community and the impact of our events.",
+      "isPdf": true,
+      "pdfUrl": "/blog/documents/VEDAYReport2025.pdf",
       "publishedAt": "2025-06-01T00:00:00.000Z",
       "slug": "hh-ve-day-report-2025",
       "status": "published",
-      "title": "Happy Homes VE Day Report",
-      "description": "Find out how we celebrated VE Day with our community and the impact of our events.",
-      "coverImage": "/blog/images/hh-ve-day-blog.png",
-      "isPdf": true,
-      "pdfUrl": "/blog/documents/VEDAYReport2025.pdf"
+      "title": "Happy Homes VE Day Report"
     },
     {
       "__outstatic": {
@@ -87,17 +71,18 @@
         "picture": ""
       },
       "collection": "blog",
+      "coverImage": "/blog/images/hh-annual-report-blog.png",
+      "description": "View our detailed yearly report covering progress, initiatives, and community impact.",
+      "isPdf": true,
+      "pdfUrl": "/blog/documents/annualreport2025.pdf",
       "publishedAt": "2025-04-01T00:00:00.000Z",
       "slug": "hh-annual-report",
       "status": "published",
-      "title": "Happy Homes Annual Report",
-      "description": "View our detailed yearly report covering progress, initiatives, and community impact.",
-      "coverImage": "/blog/images/hh-annual-report-blog.png",
-      "isPdf": true,
-      "pdfUrl": "/blog/documents/annualreport2025.pdf"
+      "title": "Happy Homes Annual Report"
     },
     {
-      "__outstatic": {        "commit": "b6687844166415ddccfbc399bbfc10b26d2e798a",
+      "__outstatic": {
+        "commit": "b6687844166415ddccfbc399bbfc10b26d2e798a",
         "hash": "3391883501",
         "path": "outstatic/content/_singletons/our-mission.md"
       },
@@ -112,37 +97,75 @@
       "title": "Our Mission"
     },
     {
-      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/workshops-training.mdx" },
-      "author": { "name": "Happy Homes Community", "picture": "" },
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/offers/workshops-training.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
       "collection": "offers",
+      "description": "Skills workshops, training and climate change awareness sessions, where we learn from one another.",
+      "image": "/images/meeting.jpg",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "slug": "workshops-training",
       "status": "published",
-      "title": "Workshops & Training",
-      "description": "Skills workshops, training and climate change awareness sessions, where we learn from one another.",
-      "image": "/images/meeting.jpg"
+      "title": "Workshops & Training"
     },
     {
-      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/wellbeing-connection.mdx" },
-      "author": { "name": "Happy Homes Community", "picture": "" },
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/offers/wellbeing-connection.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
       "collection": "offers",
+      "description": "Health and wellbeing sessions, sports and physical activities, group walks, social trips and community engagement.",
+      "image": "/images/community.jpg",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "slug": "wellbeing-connection",
       "status": "published",
-      "title": "Wellbeing & Connection",
-      "description": "Health and wellbeing sessions, sports and physical activities, group walks, social trips and community engagement.",
-      "image": "/images/community.jpg"
+      "title": "Wellbeing & Connection"
     },
     {
-      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/advice-advocacy.mdx" },
-      "author": { "name": "Happy Homes Community", "picture": "" },
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/offers/advice-advocacy.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
       "collection": "offers",
+      "description": "Tailored advice to help newcomers settle in, and a voice for socially excluded families in the wider community.",
+      "image": "/images/fozia-award.jpg",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "slug": "advice-advocacy",
       "status": "published",
-      "title": "Advice & Advocacy",
-      "description": "Tailored advice to help newcomers settle in, and a voice for socially excluded families in the wider community.",
-      "image": "/images/fozia-award.jpg"
+      "title": "Advice & Advocacy"
+    },
+    {
+      "__outstatic": {
+        "commit": "3b52b8a661b88c42e063730e7e342d8b2d4bf5c8",
+        "hash": "1952898416",
+        "path": "outstatic/content/pages/landing.mdx"
+      },
+      "author": {
+        "name": "Adnan Gondal",
+        "picture": "https://avatars.githubusercontent.com/u/43793942?v=4"
+      },
+      "collection": "pages",
+      "publishedAt": "2026-02-06T18:12:17.877Z",
+      "slug": "landing",
+      "status": "published",
+      "title": "Landing.",
+      "welcomeMessage": "Welcome to Happy Homes Community"
     }
   ]
 }
