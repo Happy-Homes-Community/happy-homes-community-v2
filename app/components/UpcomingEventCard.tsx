@@ -9,9 +9,10 @@ export interface EventItem {
     description: string;
     imageUrl: string;
     link: string;
+    repeats?: string;
 }
 
-export default function EventCard({ month, day, title, description, imageUrl, link }: EventItem) {
+export default function EventCard({ month, day, title, description, imageUrl, link, repeats }: EventItem) {
     return (
         <div className="card card-side bg-white shadow-sm border border-primary/20 overflow-hidden h-full">
 
@@ -25,6 +26,9 @@ export default function EventCard({ month, day, title, description, imageUrl, li
                     </div>
 
                     {/* Text Content */}
+                    {repeats && (
+                        <span className="ml-2 align-top text-xs font-semibold text-primary/80">{repeats}</span>
+                    )}
                     <h3 className="card-title text-base font-bold text-primary mb-2 leading-tight">{title}</h3>
                     {/* line-clamp-3 ensures the description doesn't push the card too tall if it's really long */}
                     <p className="text-sm text-gray-700 line-clamp-3">{description}</p>
