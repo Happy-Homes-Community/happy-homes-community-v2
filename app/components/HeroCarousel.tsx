@@ -30,7 +30,7 @@ export default function HeroCarousel({ images, headline, description }: HeroCaro
         }, TIME_INTERVAL);
 
         return () => clearInterval(timer);
-    }, [images.length]);
+    }, [currentIndex, images.length]);
 
     const prevSlide = () => {
         setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));

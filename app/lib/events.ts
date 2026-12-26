@@ -36,7 +36,11 @@ export async function getUpcomingEvents(limit = 3): Promise<EventPageData[]> {
     return events
         .filter((event) => {
             const eventDate = new Date(event.eventDate);
-            return !Number.isNaN(eventDate.getTime()) && eventDate >= today;
+            if (Number.isNaN(eventDate.getTime())) {
+                console.warn(`Event "${event.slug}" has an invalid eventDate "${event.eventDate}" and was skipped.`);
+                return false;
+            }
+            return eventDate >= today;
         })
         .slice(0, limit);
 }

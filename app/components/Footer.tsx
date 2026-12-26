@@ -36,11 +36,15 @@ export default async function Footer() {
     const brandDescription = settings?.footerDescription || footerData.brand.description;
     const charityNumber = settings?.charityNumber || footerData.brand.charityNumber;
     const contactEmail = settings?.contactEmail || footerData.contact.email;
-    const socials = [
-        { icon: FaFacebookF, ariaLabel: "Facebook", href: settings?.facebookUrl || footerData.socials[0].href },
-        { icon: FaInstagram, ariaLabel: "Instagram", href: settings?.instagramUrl || footerData.socials[1].href },
-        { icon: FaLinkedinIn, ariaLabel: "LinkedIn", href: settings?.linkedinUrl || footerData.socials[2].href },
-    ];
+    const socialOverrides: Record<string, string | undefined> = {
+        Facebook: settings?.facebookUrl,
+        Instagram: settings?.instagramUrl,
+        LinkedIn: settings?.linkedinUrl,
+    };
+    const socials = footerData.socials.map((social) => ({
+        ...social,
+        href: socialOverrides[social.ariaLabel] || social.href,
+    }));
 
     return (
         <footer className="bg-neutral text-neutral-content mt-12">

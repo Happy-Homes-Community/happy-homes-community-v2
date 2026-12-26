@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import PublicChrome from "@/app/components/PublicChrome";
+import Navbar from "@/app/components/Navbar";
+import Footer from "@/app/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,12 +43,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        id="outstatic"
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-      <PublicChrome>{children}</PublicChrome>
+      <PublicChrome navbar={<Navbar />} footer={<Footer />}>
+        {children}
+      </PublicChrome>
       </body>
     </html>
   );

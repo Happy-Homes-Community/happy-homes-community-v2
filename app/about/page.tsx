@@ -25,21 +25,21 @@ const aboutContent = {
         title: "Our Work",
         description: "We provide practical, emotional, and advocacy support to families through diverse programs:",
         programs: [
-            { label: "Climate Change Awareness", icon: "🌲" },
-            { label: "Health and Wellbeing", icon: "🧠" },
-            { label: "Sports Activities", icon: "🏅" },
-            { label: "Community Advocacy", icon: "🏡" },
-            { label: "Equality & Diversity", icon: "☮️" },
-            { label: "Cultural Inclusion", icon: "👥" },
-            { label: "Signposting Local Services", icon: "🧭" },
+            { label: "Climate Change Awareness", icon: "🌲", image: "" },
+            { label: "Health and Wellbeing", icon: "🧠", image: "" },
+            { label: "Sports Activities", icon: "🏅", image: "" },
+            { label: "Community Advocacy", icon: "🏡", image: "" },
+            { label: "Equality & Diversity", icon: "☮️", image: "" },
+            { label: "Cultural Inclusion", icon: "👥", image: "" },
+            { label: "Signposting Local Services", icon: "🧭", image: "" },
         ]
     },
     people: {
         title: "Our People",
         description: "Meet the committed team behind Happy Homes. From leadership to volunteers, every person matters.",
         leadership: [
-            { role: "Chairperson", name: "Fozia Riaz", emoji: "🧕" },
-            { role: "Trustee", name: "Amtul Bari", emoji: "👩‍⚕️" },
+            { role: "Chairperson", name: "Fozia Riaz", emoji: "🧕", photo: "" },
+            { role: "Trustee", name: "Amtul Bari", emoji: "👩‍⚕️", photo: "" },
             { role: "Trustee", name: "Asma Shahid", emoji: "👩‍🏫" },
         ],
         volunteers: {
