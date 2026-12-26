@@ -2,14 +2,26 @@
   "title": "events",
   "type": "object",
   "properties": {
+    "description": {
+      "description": "SHORT summary for the home page card: 1-2 sentences, about 150 characters max. Longer text goes in the main content box below.",
+      "fieldType": "Text",
+      "dataType": "string",
+      "title": "description"
+    },
     "eventDate": {
-      "description": "Event date",
+      "description": "Event date. For a recurring event, the first date it happens.",
       "fieldType": "Date",
       "dataType": "date",
       "title": "eventDate"
     },
+    "eventTime": {
+      "description": "Optional time, e.g. 6pm - 8pm",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "eventTime"
+    },
     "location": {
-      "description": "Event location",
+      "description": "Event location, e.g. Yvonne Carr Centre, Roehampton",
       "fieldType": "String",
       "dataType": "string",
       "title": "location"
@@ -25,6 +37,30 @@
       "fieldType": "String",
       "dataType": "string",
       "title": "externalLink"
+    },
+    "recurrence": {
+      "description": "Leave blank for a one-off event, or type: weekly or monthly",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "recurrence"
+    },
+    "recurrenceDays": {
+      "description": "Weekly events only: the days it runs, e.g. Monday, Wednesday. Leave blank to use the weekday of the event date.",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "recurrenceDays"
+    },
+    "recurrenceEndDate": {
+      "description": "Optional: last date a recurring event can happen",
+      "fieldType": "Date",
+      "dataType": "date",
+      "title": "recurrenceEndDate"
+    },
+    "skippedDates": {
+      "description": "Optional: dates a recurring event is NOT happening (holidays, cancellations), comma separated, e.g. 2026-12-28, 2027-01-04",
+      "fieldType": "String",
+      "dataType": "string",
+      "title": "skippedDates"
     }
   }
 }

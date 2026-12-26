@@ -1,8 +1,10 @@
+import Link from "next/link";
 import HeroCarousel from "@/app/components/HeroCarousel";
 import { getCarouselImages } from "@/app/lib/carouselImages";
 import { getPageData } from "@/app/lib/contentParser";
 import type { LandingPageData } from "@/app/types/content";
 import { getUpcomingEvents } from "@/app/lib/events";
+import { toEventCard } from "@/app/lib/eventFormat";
 import { getPublishedPartners } from "@/app/lib/partners";
 import { getCarouselSlides, getMissionContent, getPublishedOffers } from "@/app/lib/homeContent";
 import { eventsData, missionData, offersData, partnersData } from "@/app/data";
@@ -29,18 +31,7 @@ export default async function Home() {
 
     const cmsUpcomingEvents = await getUpcomingEvents(3);
     const upcomingEvents = cmsUpcomingEvents.length > 0
-        ? cmsUpcomingEvents.map((event) => {
-            const eventDate = new Date(event.eventDate);
-            return {
-                id: event.slug,
-                month: eventDate.toLocaleString("en-GB", { month: "short" }),
-                day: eventDate.toLocaleString("en-GB", { day: "2-digit" }),
-                title: event.title,
-                description: event.content.split("\n").find((line) => line.trim())?.replace(/^#+\s*/, "") || "",
-                imageUrl: event.posterImage || "",
-                link: event.externalLink || "#",
-            };
-        })
+        ? cmsUpcomingEvents.map(toEventCard)
         : eventsData;
 
     const cmsMission = await getMissionContent();
@@ -118,6 +109,9 @@ export default async function Home() {
                             <UpcomingEventCard key={event.id} {...event} />
                         ))}
                     </div>
+                    <Link href="/events" className="inline-block mt-10 text-primary font-bold hover:underline">
+                        View all events &rarr;
+                    </Link>
                 </section>
 
                 {/* Who we work with Section */}

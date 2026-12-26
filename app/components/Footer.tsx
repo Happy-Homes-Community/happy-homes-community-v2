@@ -14,6 +14,7 @@ const footerData = {
     quickLinks: [
         { label: "Home", href: "/" },
         { label: "About Us", href: "/about" },
+        { label: "Events", href: "/events" },
         { label: "Blog", href: "/blog" },
         { label: "Contact", href: "/contact" },
         { label: "Privacy Policy", href: "/privacy" },

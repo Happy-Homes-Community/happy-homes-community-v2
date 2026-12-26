@@ -53,7 +53,13 @@ export interface WorkItemPageData extends BasePageData {
 }
 
 export interface EventPageData extends BasePageData {
+    description?: string;
     eventDate: string;
+    eventTime?: string;
+    recurrence?: string;
+    recurrenceDays?: string;
+    recurrenceEndDate?: string;
+    skippedDates?: string;
     location?: string;
     posterImage?: string;
     externalLink?: string;

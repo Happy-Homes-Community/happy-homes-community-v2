@@ -39,7 +39,8 @@
       "indexable": false
     },
     {
-      "__outstatic": {        "commit": "",
+      "__outstatic": {
+        "commit": "",
         "hash": "",
         "path": "outstatic/content/blog/how-to-build-resilient-home.mdx"
       },
@@ -97,7 +98,8 @@
       "pdfUrl": "/blog/documents/annualreport2025.pdf"
     },
     {
-      "__outstatic": {        "commit": "b6687844166415ddccfbc399bbfc10b26d2e798a",
+      "__outstatic": {
+        "commit": "b6687844166415ddccfbc399bbfc10b26d2e798a",
         "hash": "3391883501",
         "path": "outstatic/content/_singletons/our-mission.md"
       },
@@ -112,8 +114,15 @@
       "title": "Our Mission"
     },
     {
-      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/workshops-training.mdx" },
-      "author": { "name": "Happy Homes Community", "picture": "" },
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/offers/workshops-training.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
       "collection": "offers",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "slug": "workshops-training",
@@ -123,8 +132,15 @@
       "image": "/images/meeting.jpg"
     },
     {
-      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/wellbeing-connection.mdx" },
-      "author": { "name": "Happy Homes Community", "picture": "" },
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/offers/wellbeing-connection.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
       "collection": "offers",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "slug": "wellbeing-connection",
@@ -134,8 +150,15 @@
       "image": "/images/community.jpg"
     },
     {
-      "__outstatic": { "commit": "", "hash": "", "path": "outstatic/content/offers/advice-advocacy.mdx" },
-      "author": { "name": "Happy Homes Community", "picture": "" },
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/offers/advice-advocacy.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
       "collection": "offers",
       "publishedAt": "2026-12-11T00:00:00.000Z",
       "slug": "advice-advocacy",
@@ -143,6 +166,81 @@
       "title": "Advice & Advocacy",
       "description": "Tailored advice to help newcomers settle in, and a voice for socially excluded families in the wider community.",
       "image": "/images/fozia-award.jpg"
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/events/womens-badminton.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
+      "collection": "events",
+      "publishedAt": "2026-12-26T00:00:00.000Z",
+      "slug": "womens-badminton",
+      "status": "published",
+      "title": "Women's Badminton",
+      "description": "Empowering well-being and confidence through sport",
+      "eventDate": "2026-05-11T00:00:00.000Z",
+      "eventTime": "",
+      "location": "Yvonne Carr Centre",
+      "posterImage": "/posters/badminton-poster.jpg",
+      "externalLink": "",
+      "recurrence": "weekly",
+      "recurrenceDays": "Monday, Wednesday",
+      "skippedDates": ""
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/events/tea-with-sisters.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
+      "collection": "events",
+      "publishedAt": "2026-12-26T00:00:00.000Z",
+      "slug": "tea-with-sisters",
+      "status": "published",
+      "title": "Tea with Sisters",
+      "description": "Tea, snacks and conversations",
+      "eventDate": "2026-05-13T00:00:00.000Z",
+      "eventTime": "",
+      "location": "",
+      "posterImage": "/posters/tea-with-sisters-poster.jpg",
+      "externalLink": "",
+      "recurrence": "",
+      "recurrenceDays": "",
+      "skippedDates": ""
+    },
+    {
+      "__outstatic": {
+        "commit": "",
+        "hash": "",
+        "path": "outstatic/content/events/picnic-in-the-park.mdx"
+      },
+      "author": {
+        "name": "Happy Homes Community",
+        "picture": ""
+      },
+      "collection": "events",
+      "publishedAt": "2026-12-26T00:00:00.000Z",
+      "slug": "picnic-in-the-park",
+      "status": "published",
+      "title": "Picnic in the park",
+      "description": "Brunch, walk in the park and sight seeing together",
+      "eventDate": "2026-05-16T00:00:00.000Z",
+      "eventTime": "",
+      "location": "",
+      "posterImage": "/posters/picnic-poster.jpg",
+      "externalLink": "",
+      "recurrence": "",
+      "recurrenceDays": "",
+      "skippedDates": ""
     }
   ]
 }
