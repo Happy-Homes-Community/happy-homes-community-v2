@@ -57,10 +57,10 @@ Each item is a self-contained piece of work that suits one PR. Suggested models 
 - [ ] Delete `app/blog/blogData.ts` and possibly `app/types/blog.ts`
 
 ### Events (`app/events/page.tsx`)
-- [ ] `events` collection (title, date, description, poster image, location, optional link)
-- [ ] Build the Events page (upcoming vs past)
-- [ ] Event detail page (`/events/[slug]`) so the home page "Read More" links (currently `#`) go somewhere
-- [ ] Add "Events" to the navbar and footer links
+- [x] `events` collection (title, date, description, poster image, location, optional link)
+- [x] Build the Events page (upcoming vs past)
+- [x] Event detail page (`/events/[slug]`) so the home page "Read More" links (currently `#`) go somewhere
+- [x] Add "Events" to the navbar and footer links
 
 ### Contact page / global
 - [ ] `site-settings` singleton: contact name/email, social links, charity number, footer description
@@ -83,10 +83,18 @@ Each item is a self-contained piece of work that suits one PR. Suggested models 
 - [ ] `.idea/` (JetBrains config) is committed. Consider git-ignoring it
 - [ ] Confirm the production hosting and deployment setup and document it in [`ARCHITECTURE.md`](ARCHITECTURE.md#deployment)
 
+## 🔐 Backlog: content governance and publishing
+
+- [ ] **Four-eyes approval for content**: a second person approves CMS changes before they go live (e.g. required PR review before merge to `main`). Needed once more admins start editing; the CMS currently commits straight to `main`
+- [ ] **Protect `main`**: require a pull request and the CI `build` check; no direct pushes, even for people with write access. Only possible once the CMS no longer commits to `main` directly (see next item)
+- [ ] **Auto-publish via a `content` branch**: CMS saves to `content` (`OST_REPO_BRANCH=content`); a GitHub Action opens a PR to `main` and enables auto-merge once CI is green; a second Action merges `main` back into `content`. Design notes in [`CMS.md`](CMS.md#optional-branch-based-content-workflow)
+- [ ] Decide the production OAuth app and who gets write access; write a one-page guide for non-technical admins
+
 ## 💡 Nice to have (later)
 
-- [ ] CI (GitHub Actions) running `npm run lint` and `npm run build` on PRs
-- [ ] Basic tests (e.g. Playwright smoke test for each route)
+- [x] CI (GitHub Actions) running lint, tests, build and a smoke test on PRs and pushes to `main` ([`TESTING.md`](TESTING.md))
+- [x] Basic tests (event date logic, CMS content checks, route smoke test)
+- [ ] Browser tests (e.g. Playwright) for the interactive parts: events tabs, carousel, mobile menu
 - [ ] **Privacy policy**: draft page exists at `/privacy` and is linked from the footer, but still shows a DRAFT banner and is `noindex`. Trustees to confirm the `[CONFIRM]` items, then remove the banner and the `robots` noindex in `app/privacy/page.tsx`
 - [ ] Contact form (currently `mailto:` links only)
 - [ ] Per-page SEO metadata (`generateMetadata`) driven from the CMS
