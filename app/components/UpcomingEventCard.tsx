@@ -20,15 +20,17 @@ export default function EventCard({ month, day, title, description, imageUrl, li
             <div className="card-body p-5 flex flex-col justify-between text-left w-3/5">
                 <div>
                     {/* Date Badge */}
-                    <div className="bg-primary text-white p-2 rounded-lg text-center leading-none shadow-sm inline-block mb-3">
+                    <div className="bg-primary text-white p-2 rounded-lg text-center leading-none shadow-sm inline-block mb-2">
                         <span className="block text-[10px] font-bold uppercase tracking-wider">{month}</span>
                         <span className="block text-lg font-bold">{day}</span>
                     </div>
 
-                    {/* Text Content */}
+                    {/* Recurring label (e.g. "Every Monday & Wednesday"): own line so it never wraps beside the badge */}
                     {repeats && (
-                        <span className="ml-2 align-top text-xs font-semibold text-primary/80">{repeats}</span>
+                        <p className="text-xs font-semibold text-primary/80 mb-2">{repeats}</p>
                     )}
+
+                    {/* Text Content */}
                     <h3 className="card-title text-base font-bold text-primary mb-2 leading-tight">{title}</h3>
                     {/* line-clamp-3 ensures the description doesn't push the card too tall if it's really long */}
                     <p className="text-sm text-gray-700 line-clamp-3">{description}</p>
