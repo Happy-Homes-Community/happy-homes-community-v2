@@ -38,7 +38,7 @@ export const eventsData: EventItem[] = [
         id: 'event-1',
         month: 'May',
         day: '11',
-        title: "Women's Badminton",
+        title: "Women's Badminton (Fallback)",
         description: 'Empowering well-being and confidence through sport',
         imageUrl: '/posters/badminton-poster.jpg',
         link: '#'
@@ -47,7 +47,7 @@ export const eventsData: EventItem[] = [
         id: 'event-2',
         month: 'May',
         day: '13',
-        title: "Tea with Sisters",
+        title: "Tea with Sisters (Fallback)",
         description: 'Tea, snacks and conversations',
         imageUrl: '/posters/tea-with-sisters-poster.jpg',
         link: '#'
@@ -56,7 +56,7 @@ export const eventsData: EventItem[] = [
         id: 'event-3',
         month: 'May',
         day: '16',
-        title: 'Picnic in the park',
+        title: 'Picnic in the park (Fallback)',
         description: 'Brunch, walk in the park and sight seeing together',
         imageUrl: '/posters/picnic-poster.jpg',
         link: '#'

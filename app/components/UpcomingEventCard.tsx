@@ -9,9 +9,10 @@ export interface EventItem {
     description: string;
     imageUrl: string;
     link: string;
+    repeats?: string;
 }
 
-export default function EventCard({ month, day, title, description, imageUrl, link }: EventItem) {
+export default function EventCard({ month, day, title, description, imageUrl, link, repeats }: EventItem) {
     return (
         <div className="card card-side bg-white shadow-sm border border-primary/20 overflow-hidden h-full">
 
@@ -19,10 +20,15 @@ export default function EventCard({ month, day, title, description, imageUrl, li
             <div className="card-body p-5 flex flex-col justify-between text-left w-3/5">
                 <div>
                     {/* Date Badge */}
-                    <div className="bg-primary text-white p-2 rounded-lg text-center leading-none shadow-sm inline-block mb-3">
+                    <div className="bg-primary text-white p-2 rounded-lg text-center leading-none shadow-sm inline-block mb-2">
                         <span className="block text-[10px] font-bold uppercase tracking-wider">{month}</span>
                         <span className="block text-lg font-bold">{day}</span>
                     </div>
+
+                    {/* Recurring label (e.g. "Every Monday & Wednesday"): own line so it never wraps beside the badge */}
+                    {repeats && (
+                        <p className="text-xs font-semibold text-primary/80 mb-2">{repeats}</p>
+                    )}
 
                     {/* Text Content */}
                     <h3 className="card-title text-base font-bold text-primary mb-2 leading-tight">{title}</h3>
