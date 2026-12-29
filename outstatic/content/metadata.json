@@ -1,6 +1,6 @@
 {
-  "commit": "87ed60dbb6cb5606367c64cae7671db8ab91920c",
-  "generated": "2026-12-29T19:23:19.526Z",
+  "commit": "8b1665ccbe774132baba13e65fa2e42f57053ec7",
+  "generated": "2026-12-29T19:23:41.275Z",
   "metadata": [
     {
       "__outstatic": {
@@ -244,8 +244,8 @@
     },
     {
       "__outstatic": {
-        "commit": "87ed60dbb6cb5606367c64cae7671db8ab91920c",
-        "hash": "3657031437",
+        "commit": "8b1665ccbe774132baba13e65fa2e42f57053ec7",
+        "hash": "4242642133",
         "path": "outstatic/content/events/wellbeing-hub.mdx"
       },
       "author": {
@@ -254,14 +254,13 @@
       },
       "collection": "events",
       "description": "Join us for a session of friendship and wellness at our regular meeting in Battersea.",
-      "eventDate": "2027-01-05T23:00:00.000Z",
       "eventTime": "11:30am to 1:30pm",
       "location": "Kambala Clubroom, 126 Fawcett Close, Kambala Estate, Battersea, SW11 2LU",
       "posterImage": "/images/whatsapp-image-2026-12-26-at-22.37.26-Y2ND.jpeg",
       "publishedAt": "2026-12-29T19:25:16.035Z",
       "recurrenceDays": "Wednesday",
       "slug": "wellbeing-hub",
-      "status": "draft",
+      "status": "published",
       "title": "Wellbeing Hub"
     }
   ]
