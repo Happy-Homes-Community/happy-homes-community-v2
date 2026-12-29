@@ -13,8 +13,8 @@ interface EventRouteProps {
     params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-    return getEventSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+    return (await getEventSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: EventRouteProps): Promise<Metadata> {
@@ -38,7 +38,7 @@ export default async function EventPage({ params }: EventRouteProps) {
 
     // Structured data so search engines can show this as an event. Recurring events are
     // described by their next date, as Google expects one entry per occurrence.
-    const dataDate = (occurrence ?? lastOccurrence(event))?.date ?? event.eventDate.slice(0, 10);
+    const dataDate = (occurrence ?? lastOccurrence(event))?.date ?? event.eventDate?.slice(0, 10);
     const siteUrl = "https://www.happyhomescommunity.org.uk";
     const structuredData = {
         "@context": "https://schema.org",

@@ -12,7 +12,8 @@
       "description": "Event date. For a recurring event, the first date it happens.",
       "fieldType": "Date",
       "dataType": "date",
-      "title": "eventDate"
+      "title": "eventDate",
+      "required": true
     },
     "eventTime": {
       "description": "Optional time, e.g. 6pm - 8pm",

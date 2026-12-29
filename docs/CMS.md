@@ -104,6 +104,46 @@ OST_REPO_BRANCH=cms-sandbox
 
 ---
 
+## Optional: branch-based content workflow
+
+By default the CMS commits straight to `main`, and Vercel deploys it. That is quick, but a bad edit goes live (or fails the deploy) immediately. A **content branch** adds a review step: editors save to a `content` branch, and a pull request publishes it.
+
+```
+CMS edits ──► content branch ──► Vercel preview + CI ──► pull request ──► main ──► live site
+```
+
+### One-time setup
+
+1. Create the branch: `git switch main && git pull && git switch -c content && git push -u origin content`
+2. In Vercel (Project → Settings → Environment Variables) add `OST_REPO_BRANCH=content` for **Production** and **Preview**, then redeploy. The admin at `<domain>/outstatic` now reads and writes `content`.
+3. Local `.env.local`: add `OST_REPO_BRANCH=content` and restart `npm run dev`.
+4. Check the top of the admin: it should read `Happy-Homes-Community / happy-homes-community-v2 / content`.
+5. (Recommended) GitHub → Settings → Branches → protect `main`: require a pull request and the `build` check from CI.
+
+### Day to day
+
+1. Editors log in at `<domain>/outstatic` and save as usual. Each save is a commit on `content`.
+2. Vercel builds a **preview** of the `content` branch (see the branch URL in the Vercel dashboard). That is where editors check their changes. The live site does not change yet.
+3. Open a pull request **`content` → `main`**. CI runs the lint, tests (including the content checks), build and smoke test.
+4. When it is green and the preview looks right, merge with **"Create a merge commit"** (not squash, or the two branches drift apart).
+
+### Keeping `content` up to date
+
+The admin only knows about fields and collections that exist in `content`'s copy of `schema.json`. After any code PR merges to `main` (especially one that changes a schema), merge it back:
+
+```bash
+git switch content && git pull && git merge origin/main && git push
+```
+
+### Gotchas
+
+- `outstatic/content/metadata.json` is generated, so both branches can change it and conflict. Resolve by keeping either version, then re-save one document in the CMS to regenerate it.
+- The GitHub OAuth app has a single callback URL, so log in to the admin on the production domain (or `localhost`), not on preview URLs.
+- Media uploads (`public/images/`) are committed to `content` too and publish with the same PR.
+- It adds a step for volunteers. If that is too heavy, staying on `main` with the CI check and the build safeguards is a reasonable alternative.
+
+---
+
 ## Reading content in code
 
 All CMS reads happen in **Server Components** (no client-side fetching needed).

@@ -1,0 +1,35 @@
+name: CI
+
+# Runs on every pull request and on every push to main (including commits made by the
+# Outstatic CMS), so a broken build or bad content is flagged straight away.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      # Unit tests (event dates and recurrence) and checks on the CMS content files.
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
+      # Start the built site and check that the key pages load.
+      - name: Smoke test
+        run: |
+          npx next start -p 3100 &
+          SERVER_PID=$!
+          npx --yes wait-on --timeout 60000 http://localhost:3100
+          SMOKE_URL=http://localhost:3100 npm run test:smoke
+          STATUS=$?
+          kill $SERVER_PID
+          exit $STATUS
